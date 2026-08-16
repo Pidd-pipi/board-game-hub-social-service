@@ -39,12 +39,12 @@ func (h *BoardGameHandler) Create(c *gin.Context) {
 
 // Get handles GET /board-games/:id.
 func (h *BoardGameHandler) Get(c *gin.Context) {
-	_, err := h.svc.Get(c.Request.Context(), c.Param("id"))
+	game, err := h.svc.Get(c.Request.Context(), c.Param("id"))
 	if err != nil {
 		c.Error(err)
 		return
 	}
-	util.OK(c, nil)
+	util.OK(c, game)
 }
 
 // List handles GET /board-games.

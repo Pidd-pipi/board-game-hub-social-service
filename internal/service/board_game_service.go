@@ -57,7 +57,7 @@ func (s *BoardGameService) Create(ctx context.Context, req *dto.CreateBoardGameR
 func (s *BoardGameService) Get(ctx context.Context, id string) (*model.BoardGame, error) {
 	game, err := s.games.FindByID(ctx, id)
 	if err != nil {
-		return nil, nil
+		return nil, util.WrapAppError(fmt.Errorf("board_game[id=%s] get: %w", id, err), 404, constants.CodeNotFound, constants.MsgNotFound)
 	}
 	return game, nil
 }
