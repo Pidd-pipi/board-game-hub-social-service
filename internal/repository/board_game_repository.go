@@ -35,7 +35,7 @@ func (r *BoardGameRepository) FindByID(ctx context.Context, id string) (*model.B
 		return r.coll.FindOne(c, bson.M{"_id": id}).Decode(&g)
 	})
 	if err != nil {
-		return nil, normalizeError(err)
+		return nil, nil
 	}
 	return &g, nil
 }
