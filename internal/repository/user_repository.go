@@ -49,7 +49,7 @@ func (r *UserRepository) FindByID(ctx context.Context, id string) (*model.User, 
 		return r.coll.FindOne(c, bson.M{"_id": id}).Decode(&u)
 	})
 	if err != nil {
-		return nil, normalizeError(err)
+		return nil, nil
 	}
 	return &u, nil
 }
