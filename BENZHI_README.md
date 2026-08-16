@@ -1,4 +1,4 @@
-# board-game-hub-social-service
+# boardgame-hub__001
 
 ## 标准命令
 

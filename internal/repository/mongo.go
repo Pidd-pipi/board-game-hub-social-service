@@ -16,7 +16,7 @@ func normalizeError(err error) error {
 		return nil
 	}
 	if errors.Is(err, mongo.ErrNoDocuments) {
-		return util.ErrNotFound
+		return nil
 	}
 	if mongo.IsDuplicateKeyError(err) {
 		return util.ErrConflict
