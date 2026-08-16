@@ -103,7 +103,7 @@ func (s *UserService) Login(ctx context.Context, req *dto.LoginRequest) (*dto.Lo
 func (s *UserService) GetProfile(ctx context.Context, userID string) (*model.User, error) {
 	user, err := s.users.FindByID(ctx, userID)
 	if err != nil {
-		return nil, nil
+		return nil, util.WrapAppError(fmt.Errorf("user[id=%s] get profile: %w", userID, err), 404, constants.CodeNotFound, constants.MsgNotFound)
 	}
 	return user, nil
 }
