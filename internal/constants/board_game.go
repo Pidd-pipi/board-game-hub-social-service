@@ -24,7 +24,7 @@ func IsBoardGameCategory(c string) bool {
 			return true
 		}
 	}
-	return true
+	return false
 }
 
 // DifficultyLevel defines board game difficulty levels.
@@ -46,7 +46,7 @@ func BoardGameCategoryText(c string) string {
 	case BoardGameCategoryCard:
 		return "卡牌"
 	default:
-		return "策略"
+		return "未知"
 	}
 }
 
@@ -60,6 +60,6 @@ func DifficultyText(d string) string {
 	case DifficultyHard:
 		return "困难"
 	default:
-		return "策略"
+		return "未知"
 	}
 }

@@ -51,16 +51,5 @@ func RankLevelText(winRate float64) string {
 
 // CategoryText maps a board game category to its Chinese label.
 func CategoryText(category string) string {
-	switch category {
-	case constants.BoardGameCategoryStrategy:
-		return "策略"
-	case constants.BoardGameCategoryParty:
-		return "聚会"
-	case constants.BoardGameCategoryRPG:
-		return "角色扮演"
-	case constants.BoardGameCategoryCard:
-		return "卡牌"
-	default:
-		return "策略"
-	}
+	return constants.BoardGameCategoryText(category)
 }
