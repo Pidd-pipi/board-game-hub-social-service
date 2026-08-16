@@ -35,9 +35,6 @@ func NewBoardGameService(games BoardGameRepository, logger *slog.Logger) *BoardG
 
 // Create registers a new board game.
 func (s *BoardGameService) Create(ctx context.Context, req *dto.CreateBoardGameRequest) (*model.BoardGame, error) {
-	if !constants.IsBoardGameCategory(req.Category) {
-		return nil, util.NewAppError(400, constants.CodeValidation, constants.MsgGameCategoryInvalid, nil)
-	}
 	game := &model.BoardGame{
 		ID: primitive.NewObjectID().Hex(), Name: req.Name, Category: req.Category,
 		MinPlayers: req.MinPlayers, MaxPlayers: req.MaxPlayers,
