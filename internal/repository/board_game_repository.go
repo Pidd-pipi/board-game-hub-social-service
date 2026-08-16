@@ -52,7 +52,7 @@ func (r *BoardGameRepository) List(ctx context.Context, category, difficulty str
 	if minPlayers > 0 {
 		filter["max_players"] = bson.M{"$gte": minPlayers}
 	}
-	opts := options.Find().SetSkip(int64(page * pageSize)).SetLimit(int64(pageSize)).SetSort(bson.M{"created_at": -1})
+	opts := options.Find().SetSkip(int64((page - 1) * pageSize)).SetLimit(int64(pageSize)).SetSort(bson.M{"created_at": -1})
 	var games []model.BoardGame
 	var total int64
 	err := withTimeout(ctx, func(c context.Context) error {

@@ -65,7 +65,7 @@ func (s *BoardGameService) Get(ctx context.Context, id string) (*model.BoardGame
 // List filters board games by category/difficulty/minPlayers.
 func (s *BoardGameService) List(ctx context.Context, q *dto.ListBoardGameQuery) (*dto.PageResult, error) {
 	q.Normalize()
-	games, total, err := s.games.List(ctx, q.Category, q.Difficulty, q.MinPlayers, q.Page, 0)
+	games, total, err := s.games.List(ctx, q.Category, q.Difficulty, q.MinPlayers, q.Page, q.PageSize)
 	if err != nil {
 		return nil, util.WrapAppError(fmt.Errorf("board_game list: %w", err), 500, constants.CodeInternalError, constants.MsgInternalError)
 	}
